@@ -1,0 +1,59 @@
+import React, { useState } from 'react';
+
+const events = [
+  { date: '2025-10-17', title: 'Hackathon', description: 'Coding event at college.' },
+  { date: '2025-10-22', title: 'Exam', description: 'DBMS final exam.' },
+  { date: '2025-10-28', title: 'Meetup', description: 'Tech founders networking.' }
+];
+
+function Calendar() {
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = today.getMonth();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const [selectedDate, setSelectedDate] = useState(null);
+
+  const formatDate = d => `${year}-${(month+1).toString().padStart(2,'0')}-${d.toString().padStart(2,'0')}`;
+  const eventForDate = date => events.filter(ev => ev.date === date);
+
+  return (
+    <div style={{ maxWidth: '240px' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap' }}>
+        {[...Array(daysInMonth)].map((_, i) => {
+          const dateStr = formatDate(i+1);
+          const isSelected = selectedDate === dateStr;
+          return (
+            <div
+              key={dateStr}
+              onClick={() => setSelectedDate(dateStr)}
+              style={{
+                width: '30px',
+                height: '30px',
+                margin: '2px',
+                textAlign: 'center',
+                lineHeight: '30px',
+                cursor: 'pointer',
+                background: isSelected ? '#90cdf4' : '#f7fafc',
+                border: isSelected ? '2px solid #3182ce' : '1px solid #e2e8f0'
+              }}
+            >
+              {i+1}
+            </div>
+          );
+        })}
+      </div>
+      <div style={{ marginTop: '12px' }}>
+        {selectedDate && (
+          <>
+            <div><b>Events for {selectedDate}:</b></div>
+            {eventForDate(selectedDate).length ? eventForDate(selectedDate).map(ev => (
+              <div key={ev.title}>{ev.title}: {ev.description}</div>
+            )) : <div>No events.</div>}
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default Calendar;
